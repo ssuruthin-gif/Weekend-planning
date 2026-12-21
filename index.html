@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Count me in · UX Case Study by Susmitha Suruthi.N</title>
+<meta name="claude:search" content="A scrolling UX case study website for Count me in, a weekend planning app. Visitors scroll page by page from research to final screens, jump between chapters, zoom into any page and open the Figma prototype. Lavender and violet look with phone mockups and soft 3D mascots, like a Behance portfolio case study.">
+<meta name="description" content="Count me in: a weekend planning app that helps friends find things to do nearby, compare options, decide together and keep plans flexible. A UX case study by Susmitha Suruthi.N.">
+<meta name="author" content="Susmitha Suruthi.N">
+<meta name="theme-color" content="#694AB6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Count me in · UX Case Study">
+<meta property="og:description" content="Find weekend plans that fit, compare in a glance and decide together. A UX case study by Susmitha Suruthi.N.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--violet:#694AB6;--lilac:#A188E5;--gold:#D7BF6D;--cream:#FDFAEE;--ink:#1E1733;--body:#4A4560;--bg:#F6F4FC;--line:rgba(105,74,182,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--body);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:8px;z-index:60}
+.skip:focus{left:8px}
+header{position:sticky;top:0;z-index:30;height:64px;display:flex;align-items:center;gap:16px;padding:0 24px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.brand b{font-family:Pacifico,cursive;font-weight:400;font-size:22px;color:var(--violet);line-height:1}
+.brand .i{position:relative}.brand .i::after{content:"";position:absolute;left:50%;top:9px;width:5px;height:5px;margin-left:-1px;border-radius:50%;background:var(--gold)}
+.brand small{color:#7D7896;font-weight:500;font-size:14px}
+.now{font-size:14px;color:#7D7896;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:16px;border-left:1px solid var(--line)}
+.now strong{color:var(--ink);font-weight:600}
+.spacer{flex:1}
+details{position:relative}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:500;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary:hover{border-color:var(--lilac)}
+details ul{position:absolute;right:0;top:48px;width:290px;max-height:72vh;overflow:auto;list-style:none;padding:8px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 48px rgba(40,24,90,.16);counter-reset:ch}
+details li a{display:flex;gap:12px;padding:10px 12px;border-radius:10px;font-size:14px;color:var(--ink)}
+details li a::before{counter-increment:ch;content:counter(ch);color:var(--violet);font-variant-numeric:tabular-nums;width:20px;font-weight:600}
+details li a:hover,details li a[aria-current]{background:#F1ECFC}
+.cta{display:inline-flex;align-items:center;gap:0;height:40px;padding:0 18px;border-radius:999px;background:linear-gradient(90deg,#7A5CD0,#5A3BA6);color:#fff;font-weight:600;font-size:14px;white-space:nowrap;box-shadow:0 6px 18px rgba(105,74,182,.28);transition:transform .15s}
+.cta:hover{transform:translateY(-1px)}
+.cta svg{width:16px;height:16px;margin-left:8px}
+.bar{position:fixed;left:0;top:64px;height:3px;width:0;background:linear-gradient(90deg,var(--lilac),var(--gold));z-index:31}
+main{max-width:1600px;margin:0 auto}
+section{position:relative}
+.pg{position:relative;margin:0}
+.pg img{display:block;width:100%;height:auto;cursor:zoom-in}
+.hot{position:absolute;border-radius:999px;outline-offset:3px}
+.hot:hover{background:rgba(255,255,255,.12);box-shadow:0 0 0 3px rgba(215,191,109,.7)}
+.hot:focus-visible{outline:3px solid var(--gold)}
+footer{background:linear-gradient(160deg,#2A1D52,#3B2878 60%,#4B3394);color:#E9E4F7;padding:72px 24px 40px}
+.foot{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between}
+.foot .k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+.foot h2{color:#fff;font-size:34px;font-weight:600;line-height:1.2;margin-bottom:10px}
+.foot p{font-size:16px;opacity:.82;max-width:520px;line-height:1.55}
+.links{display:flex;flex-wrap:wrap;gap:12px;max-width:560px}
+.links a{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:15px;font-weight:500;color:#fff;transition:border-color .15s,color .15s}
+.links a:hover{border-color:var(--gold);color:var(--gold)}
+.links a.main{background:#fff;color:var(--violet);border-color:#fff}
+.links a.main:hover{background:var(--cream);color:var(--violet)}
+.links svg{width:20px;height:20px}
+.copy{max-width:1200px;margin:56px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px;opacity:.6}
+.top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px rgba(40,24,90,.15);display:grid;place-items:center;color:var(--violet);opacity:0;pointer-events:none;transition:opacity .2s;z-index:25}
+.top.on{opacity:1;pointer-events:auto}
+.top svg{width:20px;height:20px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(20,14,40,.92);overflow:auto;display:none;cursor:zoom-out}
+.lb.on{display:block}
+.lb img{display:block;width:max(100vw,1600px);max-width:none;height:auto;margin:0 auto}
+.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:22px;cursor:pointer;z-index:51}
+.hint{text-align:center;font-size:13px;color:#7D7896;padding:10px 16px;display:none}
+@media (max-width:900px){.now{display:none}.hint{display:block}}
+@media (max-width:640px){header{padding:0 14px;gap:10px}.brand small,.cta .lbl-long{display:none}summary .lbl{display:none}summary{padding:0 12px}.foot h2{font-size:26px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case study</a>
+<header>
+  <a class="brand" href="#cover" aria-label="Count me in, back to top"><b>count me <span class="i">ı</span>n</b><small>· UX case study</small></a>
+  <span class="now" aria-live="polite"><strong id="now">Cover</strong></span>
+  <div class="spacer"></div>
+  <details><summary aria-label="Chapters"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl">Chapters</span></summary><ul><li><a href="#cover">Cover</a></li><li><a href="#overview">Overview</a></li><li><a href="#problem">Problem &amp; solution</a></li><li><a href="#research">Research</a></li><li><a href="#synthesis">Synthesis &amp; insights</a></li><li><a href="#personas">Personas &amp; journey</a></li><li><a href="#ideation">Ideation</a></li><li><a href="#structure">IA &amp; user flow</a></li><li><a href="#midfi">Mid fidelity</a></li><li><a href="#system">Design system</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#ui">High fidelity UI</a></li><li><a href="#more">More screens</a></li><li><a href="#prototype">Prototype</a></li><li><a href="#learnings">What I learned</a></li><li><a href="#thanks">Thank you</a></li><li><a href="#contact">Contact</a></li></ul></details>
+  <a class="cta" href="https://www.figma.com/proto/593bb1fBdYenNTzbeZup4h/Weekend-planning?node-id=900-6069&starting-point-node-id=900%3A6069&scaling=scale-down&content-scaling=fixed" target="_blank" rel="noopener">Try<span class="lbl-long">&nbsp;the prototype</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+</header>
+<div class="bar" id="bar"></div>
+<p class="hint">Tap any page to zoom in.</p>
+<main id="main">
+<section id="cover" aria-label="Cover" data-title="Cover"><figure class="pg" id="p-cover"><img src="img/00-cover.webp" width="3200" height="2280" alt="Count me in, a weekend planning app case study: the splash and home screens in phone mockups" loading="eager" fetchpriority="high" decoding="async"></figure></section>
+<section id="overview" aria-label="Overview" data-title="Overview"><figure class="pg" id="p-overview"><img src="img/01-overview.webp" width="3200" height="2280" alt="Project overview: Count me in helps friends find things to do nearby, compare options, decide together and keep plans flexible. Role UX/UI designer, end to end. Duration 2 months." loading="lazy" decoding="async"></figure><figure class="pg" id="p-design-process"><img src="img/02-design-process.webp" width="3200" height="2280" alt="Design process in twelve steps, from problem statement to high fidelity UI screens" loading="lazy" decoding="async"></figure><figure class="pg" id="p-project-goals"><img src="img/03-project-goals.webp" width="3200" height="2280" alt="Project goals: user goals, business goals and design goals" loading="lazy" decoding="async"></figure><figure class="pg" id="p-timeline"><img src="img/04-timeline.webp" width="3200" height="2280" alt="Project timeline: one month of UX research and one month of UI design over eight weeks" loading="lazy" decoding="async"></figure></section>
+<section id="problem" aria-label="Problem &amp; solution" data-title="Problem &amp; solution"><figure class="pg" id="p-problem"><img src="img/05-problem.webp" width="3200" height="2280" alt="Problem statement: weekend ideas are scattered, hard to trust and slow to compare, and getting friends to agree is where most weekends get lost" loading="lazy" decoding="async"></figure><figure class="pg" id="p-solution"><img src="img/06-solution.webp" width="3200" height="2280" alt="Solution: ideas that fit you, compare in one glance, decide together and plans that bend" loading="lazy" decoding="async"></figure></section>
+<section id="research" aria-label="Research" data-title="Research"><figure class="pg" id="p-participants"><img src="img/07-participants.webp" width="3200" height="2280" alt="Target participants: working professionals, college students, people who plan solo and people who plan with friends and family" loading="lazy" decoding="async"></figure><figure class="pg" id="p-competitive"><img src="img/08-competitive.webp" width="3200" height="2280" alt="Competitive analysis: a SWOT of five direct competitors" loading="lazy" decoding="async"></figure><figure class="pg" id="p-indirect"><img src="img/09-indirect.webp" width="3200" height="2280" alt="Indirect competitors: Google Search, Google Maps, Instagram, YouTube, WhatsApp and Reddit" loading="lazy" decoding="async"></figure><figure class="pg" id="p-qualitative"><img src="img/10-qualitative.webp" width="3200" height="2280" alt="Qualitative analysis: four one-on-one interviews. Ideas are easy to find, deciding together is the hard part." loading="lazy" decoding="async"></figure><figure class="pg" id="p-quantitative"><img src="img/11-quantitative.webp" width="3200" height="2280" alt="Quantitative analysis: a 15-question survey with 24 responses. 62.5% plan with friends, 87.5% decide by discussing together, 41.7% say cost decides." loading="lazy" decoding="async"></figure></section>
+<section id="synthesis" aria-label="Synthesis &amp; insights" data-title="Synthesis &amp; insights"><figure class="pg" id="p-affinity"><img src="img/12-affinity.webp" width="3200" height="2280" alt="Affinity mapping: interview quotes grouped into five themes" loading="lazy" decoding="async"></figure><figure class="pg" id="p-insights"><img src="img/13-insights.webp" width="3200" height="2280" alt="Key insights: hard to trust, group agreement, budget comes first" loading="lazy" decoding="async"></figure></section>
+<section id="personas" aria-label="Personas &amp; journey" data-title="Personas &amp; journey"><figure class="pg" id="p-persona-structured"><img src="img/14-persona-structured.webp" width="3200" height="2280" alt="Persona: Dev, the structured planner" loading="lazy" decoding="async"></figure><figure class="pg" id="p-persona-spontaneous"><img src="img/15-persona-spontaneous.webp" width="3200" height="2280" alt="Persona: Meera, the spontaneous planner" loading="lazy" decoding="async"></figure><figure class="pg" id="p-empathy-structured"><img src="img/16-empathy-structured.webp" width="3200" height="2280" alt="Empathy map for Dev, the structured planner" loading="lazy" decoding="async"></figure><figure class="pg" id="p-empathy-spontaneous"><img src="img/17-empathy-spontaneous.webp" width="3200" height="2280" alt="Empathy map for Meera, the spontaneous planner" loading="lazy" decoding="async"></figure><figure class="pg" id="p-journey"><img src="img/18-journey.webp" width="3200" height="2280" alt="User journey map from intention to experience, with pain points, opportunities and drop-offs" loading="lazy" decoding="async"></figure></section>
+<section id="ideation" aria-label="Ideation" data-title="Ideation"><figure class="pg" id="p-mascots"><img src="img/19-mascots.webp" width="3200" height="2280" alt="From weekend idea to weekend plan: the Count me in mascots" loading="lazy" decoding="async"></figure><figure class="pg" id="p-opportunities"><img src="img/20-opportunities.webp" width="3200" height="2280" alt="Opportunities: how might we help people turn weekend ideas into confident plans with less effort?" loading="lazy" decoding="async"></figure><figure class="pg" id="p-crazy8s"><img src="img/21-crazy8s.webp" width="3200" height="2280" alt="Crazy 8s: 19 ideas, 11 taken into Count me in" loading="lazy" decoding="async"></figure><figure class="pg" id="p-card-sorting"><img src="img/22-card-sorting.webp" width="3200" height="2280" alt="Card sorting: features grouped into Discover, Plan together, Activity details, Compare and shortlist, and Activity guide" loading="lazy" decoding="async"></figure></section>
+<section id="structure" aria-label="IA &amp; user flow" data-title="IA &amp; user flow"><figure class="pg" id="p-ia"><img src="img/23-ia.webp" width="3200" height="2280" alt="Information architecture: onboarding and setup, four bottom tabs and an activity guide" loading="lazy" decoding="async"></figure><figure class="pg" id="p-user-flow"><img src="img/24-user-flow.webp" width="3200" height="2280" alt="User flow from opening the app to a confirmed group plan" loading="lazy" decoding="async"></figure></section>
+<section id="midfi" aria-label="Mid fidelity" data-title="Mid fidelity"><figure class="pg" id="p-midfi"><img src="img/25-midfi.webp" width="2979" height="4096" alt="Mid-fidelity wireframes" loading="lazy" decoding="async"></figure></section>
+<section id="system" aria-label="Design system" data-title="Design system"><figure class="pg" id="p-showcase"><img src="img/26-showcase.webp" width="3200" height="2280" alt="The Count me in home screen on a large phone" loading="lazy" decoding="async"></figure><figure class="pg" id="p-color-type"><img src="img/27-color-type.webp" width="2751" height="4096" alt="Color and typography system: cream white, sunset gold, soft lilac, primary violet and Inter" loading="lazy" decoding="async"></figure><figure class="pg" id="p-components"><img src="img/28-components.webp" width="4096" height="3511" alt="Components: icons, buttons, cards and navigation" loading="lazy" decoding="async"></figure></section>
+<section id="decisions" aria-label="Design decisions" data-title="Design decisions"><figure class="pg" id="p-decision-1"><img src="img/29-decision-1.webp" width="3200" height="2280" alt="Design decision 1: one screen to make the plan" loading="lazy" decoding="async"></figure><figure class="pg" id="p-decision-2"><img src="img/30-decision-2.webp" width="3200" height="2280" alt="Design decision 2: decide together inside the chat with a poll" loading="lazy" decoding="async"></figure><figure class="pg" id="p-decision-3"><img src="img/31-decision-3.webp" width="3200" height="2280" alt="Design decision 3: plans that bend, with edit, postpone and share" loading="lazy" decoding="async"></figure></section>
+<section id="ui" aria-label="High fidelity UI" data-title="High fidelity UI"><figure class="pg" id="p-banner"><img src="img/32-banner.webp" width="3344" height="1882" alt="Find it. Pick it. Plan it together. Count me in banner" loading="lazy" decoding="async"></figure><figure class="pg" id="p-hifi-onboarding"><img src="img/33-hifi-onboarding.webp" width="3200" height="2480" alt="High fidelity: splash screen and three onboarding steps" loading="lazy" decoding="async"></figure><figure class="pg" id="p-hifi-signup"><img src="img/34-hifi-signup.webp" width="3200" height="2480" alt="Getting started: create account, verify, interests and location" loading="lazy" decoding="async"></figure><figure class="pg" id="p-home"><img src="img/35-home.webp" width="3200" height="2480" alt="Home screen: everything for your weekend on one screen" loading="lazy" decoding="async"></figure><figure class="pg" id="p-search-compare"><img src="img/36-search-compare.webp" width="3200" height="2480" alt="Search, shortlist and compare up to three options side by side" loading="lazy" decoding="async"></figure><figure class="pg" id="p-my-plans"><img src="img/37-my-plans.webp" width="3200" height="2480" alt="My plans: upcoming and past plans in one place" loading="lazy" decoding="async"></figure><figure class="pg" id="p-create-plan"><img src="img/38-create-plan.webp" width="3200" height="2480" alt="Create plan: activity, date, time, members and cost split in one go" loading="lazy" decoding="async"></figure><figure class="pg" id="p-chat"><img src="img/39-chat.webp" width="3200" height="2480" alt="Chat: plan it together, with plan cards and a map inside the conversation" loading="lazy" decoding="async"></figure><figure class="pg" id="p-activity"><img src="img/40-activity.webp" width="3200" height="3710" alt="Activity details: overview, photos and reviews" loading="lazy" decoding="async"></figure><figure class="pg" id="p-saved-assistant"><img src="img/41-saved-assistant.webp" width="3200" height="2543" alt="Saved collections and the Gobuddy AI assistant" loading="lazy" decoding="async"></figure></section>
+<section id="more" aria-label="More screens" data-title="More screens"><figure class="pg" id="p-more-screens"><img src="img/42-more-screens.webp" width="3074" height="4096" alt="More screens: sorting, filters, search and smaller flows" loading="lazy" decoding="async"></figure><figure class="pg" id="p-collage"><img src="img/43-collage.webp" width="3200" height="3200" alt="Find weekend plans that fit, compare in a glance, decide together and go your way" loading="lazy" decoding="async"></figure></section>
+<section id="prototype" aria-label="Prototype" data-title="Prototype"><figure class="pg" id="p-prototype"><img src="img/44-prototype.webp" width="3200" height="2600" alt="Prototype: tap through the whole weekend" loading="lazy" decoding="async"><a class="hot" href="https://www.figma.com/proto/593bb1fBdYenNTzbeZup4h/Weekend-planning?node-id=900-6069&starting-point-node-id=900%3A6069&scaling=scale-down&content-scaling=fixed" target="_blank" rel="noopener" aria-label="Try the prototype" style="left:33.25%;top:29.38%;width:18.75%;height:5.23%"></a><a class="hot" href="https://www.figma.com/proto/593bb1fBdYenNTzbeZup4h/Weekend-planning?node-id=900-6069&starting-point-node-id=900%3A6069&scaling=scale-down&content-scaling=fixed" target="_blank" rel="noopener" aria-label="Open the prototype from the QR code" style="border-radius:14px;left:58.59%;top:26.92%;width:8.22%;height:10.12%"></a></figure></section>
+<section id="learnings" aria-label="What I learned" data-title="What I learned"><figure class="pg" id="p-learnings"><img src="img/45-learnings.webp" width="3200" height="2572" alt="What I learned: how my thinking changed from the first idea to the final screens" loading="lazy" decoding="async"></figure></section>
+<section id="thanks" aria-label="Thank you" data-title="Thank you"><figure class="pg" id="p-thanks"><img src="img/46-thanks.webp" width="3200" height="2280" alt="Thank you. Now go plan a weekend worth remembering." loading="lazy" decoding="async"></figure></section>
+</main>
+<footer id="contact">
+  <div class="foot">
+    <div>
+      <div class="k">Let’s talk</div>
+      <h2>Susmitha Suruthi.N</h2>
+      <p>UI/UX designer. I designed Count me in end to end, from research to the final prototype.</p>
+    </div>
+    <div class="links">
+      <a class="main" href="mailto:ssuruthin@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>ssuruthin@gmail.com</a>
+      <a href="https://www.linkedin.com/in/susmitha-suruthi-n-9a2236412" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+      <a href="https://www.figma.com/proto/593bb1fBdYenNTzbeZup4h/Weekend-planning?node-id=900-6069&starting-point-node-id=900%3A6069&scaling=scale-down&content-scaling=fixed" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Prototype</a>
+      <a href="https://vazhikatticasestudycom.vercel.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Another case study: Vazhikatti</a>
+    </div>
+  </div>
+  <div class="copy"><span>© 2026 Susmitha Suruthi.N. Count me in is a personal UX case study.</span><a href="#cover">Back to top ↑</a></div>
+</footer>
+<a class="top" id="top" href="#cover" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Zoomed page"><button type="button" aria-label="Close">×</button><img alt=""></div>
+<script>
+(function(){
+  var d=document.querySelector('details');
+  d.querySelectorAll('li a').forEach(function(a){a.addEventListener('click',function(){d.open=false})});
+  document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});
+  var bar=document.getElementById('bar'),top=document.getElementById('top');
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';top.classList.toggle('on',h.scrollTop>900)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var now=document.getElementById('now'),links={};
+  d.querySelectorAll('li a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id,t=e.target.getAttribute('data-title')||'Contact';now.textContent=t;for(var k in links)links[k].removeAttribute('aria-current');if(links[id])links[id].setAttribute('aria-current','true')}})},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section,footer').forEach(function(s){io.observe(s)});
+  var lb=document.getElementById('lb'),li=lb.querySelector('img'),last;
+  function close(){lb.classList.remove('on');document.body.style.overflow='';if(last)last.focus()}
+  document.querySelectorAll('.pg img').forEach(function(im){im.tabIndex=0;im.setAttribute('role','button');
+    function open(){last=im;li.src=im.currentSrc||im.src;li.alt=im.alt;lb.classList.add('on');lb.scrollTop=0;document.body.style.overflow='hidden';lb.querySelector('button').focus()}
+    im.addEventListener('click',open);im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+  lb.addEventListener('click',close);
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))close()});
+})();
+</script>
+</body>
+</html>
