@@ -63,9 +63,38 @@ section{position:relative}
 .hang::before{top:0;height:3.4cqw;background:linear-gradient(#F6F4FC,rgba(246,244,252,0))}
 .mv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .35s}
 .mv.done{opacity:0}
-.try{position:absolute;display:grid;place-items:center;border-radius:999px;background:linear-gradient(90deg,#FFDD85,#F7BE4B);color:#242238;font-weight:600;font-size:1.3125cqw;line-height:1;white-space:nowrap;box-shadow:0 .875cqw 1.875cqw -.25cqw rgba(185,130,18,.35);opacity:0;transition:opacity .25s}
-.try:hover,.try:focus-visible{opacity:1}
-.try:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+/* live prototype: the Figma prototype runs inside the phone */
+.proto{container-type:inline-size;margin:0}
+.live{display:flex;align-items:center;justify-content:space-between;gap:4cqw;padding:7.5625cqw 11.25cqw 5.3125cqw 7.5cqw}
+.say{flex:0 1 44cqw}
+.tag{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 19px 0 8px;border-radius:999px;background:#fff;color:var(--violet);font-size:16px;font-weight:500;box-shadow:0 4px 16px rgba(105,74,182,.1)}
+.tag svg{width:34px;height:34px}
+.say h2{margin:32px 0 20px;font-size:clamp(34px,3.75cqw,60px);line-height:1.15;font-weight:600;letter-spacing:-.01em;color:#242238;text-wrap:balance}
+.say p{max-width:560px;font-size:clamp(18px,1.5cqw,24px);line-height:1.5;color:#494759}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:44px}
+.try{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 32px;border-radius:999px;background:linear-gradient(90deg,#7A5CD0,#5A3BA6);color:#fff;font-size:18px;font-weight:600;box-shadow:0 12px 28px rgba(105,74,182,.28);transition:transform .15s}
+.try:hover{transform:translateY(-1px)}
+.try svg{width:20px;height:20px}
+.again{height:44px;border:0;background:none;color:var(--violet);font:500 16px Inter,system-ui,sans-serif;cursor:pointer}
+.again:hover{text-decoration:underline;text-underline-offset:4px}
+.again[hidden]{display:none}
+.try:focus-visible,.again:focus-visible,.go:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.phone{position:relative;flex:none;height:min(max(57.4cqw,620px),max(480px,100vh - 104px));aspect-ratio:0.4890;filter:drop-shadow(0 24px 40px rgba(40,24,90,.16))}
+.glass{position:absolute;left:4.632%;top:1.784%;width:90.737%;height:96.328%;overflow:hidden;border-radius:13.5%/6.2%;background:#F9F8FE}
+.glass img,.glass iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+/* Figma keeps a dark margin and its own controls around the screen. At 700 x 1300 the screen is exactly 440 x 956
+   in the middle, so the frame is scaled to the glass and the rest is cut off. */
+.glass iframe{inset:auto;left:50%;top:50%;width:700px;height:1300px;transform:translate(-50%,-50%) scale(var(--z,1));opacity:0;transition:opacity .4s}
+.glass.on iframe{opacity:1}
+/* on phones Figma shows the screen edge to edge, with no margin */
+.glass.bare iframe{width:440px;height:1100px}
+.edge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.go{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(30,23,51,.28);cursor:pointer;display:grid;place-items:center}
+.go span{display:inline-flex;align-items:center;height:56px;padding:0 28px;border-radius:999px;background:#fff;color:var(--violet);font:600 17px Inter,system-ui,sans-serif;box-shadow:0 12px 28px rgba(40,24,90,.28)}
+.go[disabled]{cursor:progress}
+.glass.on .go{display:none}
+@media (max-width:900px){.live{flex-direction:column;gap:48px;padding:64px 24px 72px;text-align:center}.say{flex:none}.say p{margin:0 auto}.acts{justify-content:center;margin-top:32px}
+.phone{height:auto;width:min(100%,400px,(100vh - 88px)*0.4890)}}
 footer{background:linear-gradient(160deg,#2A1D52,#3B2878 60%,#4B3394);color:#E9E4F7;padding:72px 24px 40px}
 .foot{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between}
 .foot .k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
@@ -116,7 +145,15 @@ footer{background:linear-gradient(160deg,#2A1D52,#3B2878 60%,#4B3394);color:#E9E
 <section id="decisions" aria-label="Design decisions" data-title="Design decisions"><figure class="pg dec" style="--t:29;--b:53" id="p-decision-1"><div class="in"><img src="img/29-decision-1.webp?v=f93dd339" width="3200" height="2280" alt="Design decision 1: one screen to make the plan" loading="lazy" decoding="async"><video class="mv" data-src="video/29-decision-1.mp4?v=049158d9" data-poster="video/29-decision-1.webp?v=1a5ce1fa" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure><figure class="pg dec" style="--t:29;--b:69" id="p-decision-2"><div class="in"><img src="img/30-decision-2.webp?v=9f7838ca" width="3200" height="2280" alt="Design decision 2: decide together inside the chat with a poll" loading="lazy" decoding="async"><video class="mv" data-src="video/30-decision-2.mp4?v=9c928f43" data-poster="video/30-decision-2.webp?v=811d4822" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure><figure class="pg dec" style="--t:29;--b:-52" id="p-decision-3"><div class="in"><img src="img/31-decision-3.webp?v=4048a9b1" width="3200" height="2280" alt="Design decision 3: plans that bend, with edit, postpone and share" loading="lazy" decoding="async"><video class="mv" data-src="video/31-decision-3.mp4?v=2c19f06f" data-poster="video/31-decision-3.webp?v=6174f4d8" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure></section>
 <section id="ui" aria-label="High fidelity UI" data-title="High fidelity UI"><figure class="pg" style="--t:0;--b:0" id="p-banner"><div class="in"><img src="img/32-banner.webp?v=75df48de" width="3344" height="1882" alt="Find it. Pick it. Plan it together. Count me in banner" loading="lazy" decoding="async"></div></figure><figure class="pg grad" style="--t:-50;--b:20;--ct:rgb(255,255,255);--cb:rgb(254,254,255)" id="p-hifi-onboarding"><div class="in"><img src="img/33-hifi-onboarding.webp?v=4c65d726" width="3200" height="2480" alt="High fidelity: splash screen and three onboarding steps" loading="lazy" decoding="async"><video class="mv" data-src="video/33-hifi-onboarding.mp4?v=a3153d3e" data-poster="video/33-hifi-onboarding.webp?v=5fd50cdd" data-loop muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure><figure class="pg grad" style="--t:0;--b:20;--ct:rgb(255,255,255);--cb:rgb(254,254,255)" id="p-hifi-signup"><div class="in"><img src="img/34-hifi-signup.webp?v=4f25083f" width="3200" height="2480" alt="Getting started: create account, verify, interests and location" loading="lazy" decoding="async"><video class="mv" data-src="video/34-hifi-signup.mp4?v=e031fe65" data-poster="video/34-hifi-signup.webp?v=b0610f6e" data-loop muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure><figure class="pg grad" style="--t:83;--b:125;--ct:rgb(251,249,255);--cb:rgb(247,244,253)" id="p-home"><div class="in"><img src="img/35-home.webp?v=6bcd5a8a" width="3200" height="2480" alt="Home screen: everything for your weekend on one screen" loading="lazy" decoding="async"><video class="mv" data-src="video/35-home.mp4?v=0e7b7444" data-poster="video/35-home.webp?v=dc65674c" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure><figure class="pg grad" style="--t:83;--b:158;--ct:rgb(251,249,255);--cb:rgb(244,240,252)" id="p-search-compare"><div class="in"><img src="img/36-search-compare.webp?v=2a2fe9f8" width="3200" height="2480" alt="Search, shortlist and compare up to three options side by side" loading="lazy" decoding="async"><video class="mv" data-src="video/36-search-compare.mp4?v=799a7015" data-poster="video/36-search-compare.webp?v=3bc7ac7e" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure><figure class="pg grad" style="--t:68;--b:110;--ct:rgb(251,250,254);--cb:rgb(248,245,253)" id="p-my-plans"><div class="in"><img src="img/37-my-plans.webp?v=cb943d18" width="3200" height="2480" alt="My plans: upcoming and past plans in one place" loading="lazy" decoding="async"><video class="mv" data-src="video/37-my-plans.mp4?v=f8d91d62" data-poster="video/37-my-plans.webp?v=7169fcef" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure><figure class="pg grad" style="--t:100;--b:174;--ct:rgb(249,247,254);--cb:rgb(244,240,253)" id="p-create-plan"><div class="in"><img src="img/38-create-plan.webp?v=ffdccb47" width="3200" height="2480" alt="Create plan: activity, date, time, members and cost split in one go" loading="lazy" decoding="async"><video class="mv" data-src="video/38-create-plan.mp4?v=ae3d587f" data-poster="video/38-create-plan.webp?v=bb7ab938" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure><figure class="pg grad" style="--t:66;--b:141;--ct:rgb(251,250,254);--cb:rgb(246,243,253)" id="p-chat"><div class="in"><img src="img/39-chat.webp?v=8955f7c0" width="3200" height="2480" alt="Chat: plan it together, with plan cards and a map inside the conversation" loading="lazy" decoding="async"><video class="mv" data-src="video/39-chat.mp4?v=abc762d0" data-poster="video/39-chat.webp?v=ec9bedfa" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure><figure class="pg grad" style="--t:-11;--b:31;--ct:rgb(255,255,255);--cb:rgb(254,254,255)" id="p-activity"><div class="in"><img src="img/40-activity.webp?v=09e1f4ac" width="3200" height="3964" alt="Activity details: overview, photos and reviews" loading="lazy" decoding="async"><video class="mv" data-src="video/40-activity.mp4?v=06aff366" data-poster="video/40-activity.webp?v=ecb3f02f" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure><figure class="pg grad" style="--t:-2;--b:53;--ct:rgb(255,255,255);--cb:rgb(250,249,253)" id="p-saved-assistant"><div class="in"><img src="img/41-saved-assistant.webp?v=dcb42a02" width="3200" height="2640" alt="Saved collections and the Gobuddy AI assistant" loading="lazy" decoding="async"><video class="mv" data-src="video/41-saved-assistant.mp4?v=977fea9d" data-poster="video/41-saved-assistant.webp?v=24f4d028" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure></section>
 <section id="more" aria-label="More screens" data-title="More screens"><figure class="pg grad" style="--t:2;--b:40;--end:#F6F4FC;--ct:rgb(255,255,255);--cb:rgb(218,206,245)" id="p-more-screens"><div class="in"><img src="img/42-more-screens.webp?v=401afb1b" width="3074" height="4096" alt="More screens: sorting, filters, search and smaller flows" loading="lazy" decoding="async"></div></figure><figure class="pg" style="--t:7;--b:78" id="p-collage"><div class="in"><img src="img/43-collage.webp?v=2597b33e" width="3200" height="3200" alt="Find weekend plans that fit, compare in a glance, decide together and go your way" loading="lazy" decoding="async"><video class="mv" data-src="video/43-collage.mp4?v=3163d2e1" data-poster="video/43-collage.webp?v=89041a81" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure></section>
-<section id="prototype" aria-label="Prototype" data-title="Prototype"><figure class="pg" style="--t:39;--b:75" id="p-prototype"><div class="in"><img src="img/44-prototype.webp?v=fb82cf14" width="3200" height="2480" alt="Prototype: tap through the whole weekend, from the first hello to a confirmed plan" loading="lazy" decoding="async"><a class="try" href="https://www.figma.com/proto/593bb1fBdYenNTzbeZup4h/Weekend-planning?node-id=900-6069&starting-point-node-id=900%3A6069&scaling=scale-down&content-scaling=fixed" target="_blank" rel="noopener" style="left:7.5%;top:62.258%;width:18.75%;height:5.484%"><span>Try the prototype&nbsp; →</span></a></div></figure></section>
+<section id="prototype" aria-label="Prototype" data-title="Prototype"><figure class="proto" id="p-prototype"><div class="live">
+  <div class="say">
+    <span class="tag"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#694AB6"/><path d="M13.5 11.5v11l9-5.5z" fill="#fff"/></svg>Prototype</span>
+    <h2>Tap through the whole weekend</h2>
+    <p>This phone is live. Go from the first hello to a confirmed plan, right here.</p>
+    <div class="acts"><a class="try" href="https://www.figma.com/proto/593bb1fBdYenNTzbeZup4h/Weekend-planning?node-id=900-6069&starting-point-node-id=900%3A6069&scaling=scale-down&content-scaling=fixed" target="_blank" rel="noopener">Open full screen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><button class="again" id="again" type="button" hidden>Start again</button></div>
+  </div>
+  <div class="phone"><div class="glass" id="glass" data-src="https://embed.figma.com/proto/593bb1fBdYenNTzbeZup4h/Weekend-planning?node-id=900-6069&amp;starting-point-node-id=900%3A6069&amp;embed-host=count-me-in-case-study&amp;scaling=scale-down&amp;content-scaling=fixed&amp;device-frame=false&amp;footer=false&amp;viewport-controls=false"><img src="img/prototype-start.webp" width="880" height="1912" alt="First screen of the Count me in prototype: Discover your weekend" loading="lazy" decoding="async"><button class="go" id="go" type="button"><span>Tap to start</span></button></div><img class="edge" src="img/phone-frame.webp" width="900" height="1840" alt="" loading="lazy" decoding="async"></div>
+</div></figure></section>
 <section id="learnings" aria-label="What I learned" data-title="What I learned"><figure class="pg" style="--t:2;--b:0" id="p-learnings"><div class="in"><img src="img/45-learnings.webp?v=d4a4f3b2" width="3200" height="2572" alt="What I learned: how my thinking changed from the first idea to the final screens" loading="lazy" decoding="async"><video class="mv" data-src="video/45-learnings.mp4?v=bb0654dd" data-poster="video/45-learnings.webp?v=c29eaae0" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure></section>
 <section id="thanks" aria-label="Thank you" data-title="Thank you"><figure class="pg" style="--t:0;--b:0" id="p-thanks"><div class="in"><img src="img/46-thanks.webp?v=4584e234" width="3200" height="2600" alt="Thank you. Now go plan a weekend worth remembering." loading="lazy" decoding="async"><video class="mv" data-src="video/46-thanks.mp4?v=c85129f3" data-poster="video/46-thanks.webp?v=3f865eea" data-loop muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></figure></section>
 </main>
@@ -190,6 +227,29 @@ footer{background:linear-gradient(160deg,#2A1D52,#3B2878 60%,#4B3394);color:#E9E
     if(e.intersectionRatio>=.5||e.intersectionRect.height>=room*.45)start(v);
   })},{threshold:steps});
   vids.forEach(function(v){near.observe(v);view.observe(v)});
+})();
+</script>
+<script>
+/* Live prototype. With a mouse it loads by itself when its page is near. On touch screens it waits for a tap,
+   so that the prototype doesn't catch the finger while someone scrolls past. */
+(function(){
+  var glass=document.getElementById('glass'),go=document.getElementById('go'),again=document.getElementById('again'),frame,wait;
+  if(/Mobi|iPhone|iPad/i.test(navigator.userAgent))glass.classList.add('bare');
+  function fit(){glass.style.setProperty('--z',Math.max(glass.clientWidth/440,glass.clientHeight/956)*1.002)}
+  fit();addEventListener('resize',fit);if('ResizeObserver' in window)new ResizeObserver(fit).observe(glass);
+  function load(){
+    clearTimeout(wait);
+    if(frame)frame.remove();
+    glass.classList.remove('on');again.hidden=true;go.disabled=true;go.firstChild.textContent='Loading\u2026';
+    frame=document.createElement('iframe');frame.title='Count me in, clickable prototype';frame.allowFullscreen=true;
+    /* Figma is blank for a few seconds after its page loads, so keep the picture of the first screen up */
+    frame.onload=function(){clearTimeout(wait);wait=setTimeout(function(){glass.classList.add('on');again.hidden=false},4500)};
+    frame.src=glass.dataset.src;glass.insertBefore(frame,go);
+  }
+  go.addEventListener('click',load);again.addEventListener('click',load);
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();if(!frame)load()}},{rootMargin:'50% 0px'});
+  io.observe(glass);
 })();
 </script>
 </body>
